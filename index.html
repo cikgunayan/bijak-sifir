@@ -1,0 +1,1336 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIJAK SIFIR SKTAR</title>
+
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #ede9fe, #f5f3ff);
+    text-align: center;
+    padding: 15px;
+    color: #1e293b;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+   .container {
+    max-width: 500px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(30, 41, 59, 0.12);
+    border: 1px solid #e0e7ff;
+    transition: 0.3s ease;
+}
+
+
+   h1 {
+    color: #4338ca;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 1px 2px 3px rgba(67, 56, 202, 0.15);
+}
+
+    select {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 16px;
+        margin: 10px;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        gap: 8px;
+        margin: 20px 0;
+        background: #eff6ff;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .stats div {
+        font-weight: bold;
+    }
+    .reward {
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+    margin: 5px;
+}
+
+    #question {
+        font-size: 34px;
+        font-weight: bold;
+        margin: 25px 0;
+    }
+
+    .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    button {
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(37, 99, 235, 0.3);
+    filter: brightness(1.08);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#nextBtn, #restartBtn {
+    margin-top: 15px;
+    background: linear-gradient(135deg, #16a34a, #059669);
+}
+
+#resultArea {
+    display: none;
+}
+
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.dashboard-card {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+}
+
+.dashboard-card h2 {
+    color: #1d4ed8;
+    font-size: 28px;
+    margin: 5px;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    margin: 5px;
+}
+
+/* JADUAL REKOD MURID */
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.records-table th {
+    background: #1d4ed8;
+    color: white;
+    padding: 10px 5px;
+}
+
+.records-table td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 5px;
+}
+
+.records-table tr:nth-child(even) {
+    background: #eff6ff;
+}
+
+.records-table-container {
+    overflow-x: auto;
+}
+/* PAPARAN TELEFON */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 15px;
+        box-sizing: border-box;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    button {
+        max-width: 100%;
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+
+    input {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .records-table {
+        font-size: 12px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧮 BIJAK SIFIR SKTAR</h1>
+    <h3>Cabaran Fakta Asas Darab</h3>
+
+    <div id="startArea">
+
+<h3>👨‍🎓 PROFIL MURID</h3>
+
+<label for="studentName">Nama Murid:</label>
+
+<input
+    type="text"
+    id="studentName"
+    placeholder="Masukkan nama murid"
+    style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
+>
+
+<br>
+
+<label for="studentClass">Kelas:</label>
+
+<input
+    type="text"
+    id="studentClass"
+    placeholder="Contoh: 4 Bestari"
+    style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
+>
+
+<br><br>
+
+        <p>Pilih tahap kesukaran:</p>
+
+        <select id="level">
+            <option value="5">Tahap 1 - Asas</option>
+            <option value="10">Tahap 2 - Sederhana</option>
+            <option value="12">Tahap 3 - Lanjutan</option>
+        </select>
+
+        <p>⏱️ Masa: 60 saat</p>
+        <p>❤️ Nyawa: 3</p>
+
+        <button id="startBtn">MULA BERMAIN</button>
+        <br><br>
+<button id="viewRecordsBtn">📊 LIHAT REKOD MURID</button>
+    </div>
+
+    <div id="quizArea" style="display:none">
+
+        <div class="stats">
+            <div class="reward">
+    🏅 Tahap Ganjaran:
+    <span id="rewardLevel">BRONZE</span>
+</div>
+            <div>⏱️ <span id="timer">60</span>s</div>
+            <div>❤️ <span id="lives">3</span></div>
+            <div>⭐ <span id="score">0</span></div>
+            <div>🏆 XP: <span id="xp">0</span></div>
+        </div>
+
+        <p id="progress">Soalan 1 daripada 10</p>
+
+        <div id="question"></div>
+
+        <div id="options" class="options"></div>
+
+        <p id="feedback"></p>
+
+        <button id="nextBtn" hidden>
+            Soalan Seterusnya
+        </button>
+
+    </div>
+
+    
+<div id="resultArea">
+
+    <h2>🏆 KEPUTUSAN PERMAINAN</h2>
+
+    <h3 id="finalScore"></h3>
+
+    <h3>📊 ANALISIS PRESTASI MURID</h3>
+
+    <div class="dashboard">
+
+        <div class="dashboard-card">
+            <h2 id="attemptedResult">0</h2>
+            <p>Soalan Dijawab</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2 id="correctResult">0</h2>
+            <p>Jawapan Betul</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2 id="wrongResult">0</h2>
+            <p>Jawapan Salah</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2 id="accuracyResult">0%</h2>
+            <p>Ketepatan</p>
+        </div>
+
+    </div>
+
+    <h2 id="gradeResult"></h2>
+
+    <p id="summaryResult"></p>
+
+    <p id="bestScore"></p>
+
+    <button id="restartBtn">MAIN SEMULA</button>
+
+</div>
+
+<!-- PAPARAN REKOD MURID -->
+
+<div id="recordsArea" style="display:none">
+
+    <h2>📊 REKOD PRESTASI MURID</h2>
+    <!-- DASHBOARD ANALISIS GURU -->
+<h3>📈 ANALISIS PRESTASI MURID</h3>
+
+<div class="dashboard">
+
+    <div class="dashboard-card">
+        <h2 id="totalRecords">0</h2>
+        <p>Jumlah Rekod Permainan</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="totalStudents">0</h2>
+        <p>Jumlah Murid</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="averageAccuracy">0%</h2>
+        <p>Purata Ketepatan</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="totalAttempts">0</h2>
+        <p>Jumlah Soalan Dijawab</p>
+    </div>
+
+</div>
+<h3>🏆 ANALISIS PENCAPAIAN MENGIKUT GRED</h3>
+
+<div class="dashboard">
+
+    <div class="dashboard-card">
+        <h2 id="gradeA" style="color:#16a34a;">0</h2>
+        <p>A - Cemerlang</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="gradeB" style="color:#2563eb;">0</h2>
+        <p>B - Baik</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="gradeC" style="color:#d97706;">0</h2>
+        <p>C - Memuaskan</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="gradeD" style="color:#dc2626;">0</h2>
+        <p>D - Perlu Bimbingan</p>
+    </div>
+
+</div>
+<!-- TOP 5 MURID TERBAIK -->
+
+<h3>🥇 TOP 5 MURID TERBAIK</h3>
+
+<div class="records-table-container">
+
+    <table class="records-table">
+
+        <thead>
+            <tr>
+                <th>Kedudukan</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Markah</th>
+                <th>Ketepatan</th>
+                <th>XP</th>
+                <th>Ganjaran</th>
+            </tr>
+        </thead>
+
+        <tbody id="topStudentsBody">
+        </tbody>
+
+    </table>
+
+</div>
+<!-- ANALISIS PRESTASI MENGIKUT KELAS -->
+
+<h3>🏫 ANALISIS PRESTASI MENGIKUT KELAS</h3>
+
+<div class="records-table-container">
+
+    <table class="records-table">
+
+        <thead>
+            <tr>
+                <th>Kelas</th>
+                <th>Jumlah Murid</th>
+                <th>Purata Markah</th>
+                <th>Purata Ketepatan</th>
+            </tr>
+        </thead>
+
+        <tbody id="classAnalysisBody">
+        </tbody>
+
+    </table>
+
+</div>
+    <button id="clearRecordsBtn"
+style="background-color:#991b1b; color:white; padding:10px; border:none; border-radius:6px; cursor:pointer;">
+🗑️ KOSONGKAN SEMUA REKOD
+</button>
+<br><br>
+
+<button id="exportRecordsBtn"
+style="background-color:#15803d; color:white; padding:10px; border:none; border-radius:6px; cursor:pointer;">
+📥 MUAT TURUN REKOD EXCEL
+</button>
+
+<input
+    type="text"
+    id="searchRecord"
+    placeholder="🔍 Cari nama murid..."
+    style="width:90%; padding:12px; margin:15px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:16px;"
+>
+
+
+    <div class="records-table-container">
+
+        <table class="records-table">
+
+            <thead>
+                <tr>
+                    <th>Kedudukan</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Markah</th>
+                    <th>Ketepatan</th>
+                    <th>XP</th>
+                    <th>Ganjaran</th>
+                    <th>Gred</th>
+                    <th>Tindakan</th>
+                </tr>
+            </thead>
+
+            <tbody id="recordTableBody">
+
+            </tbody>
+
+        </table>
+<br>
+<button id="backBtn">KEMBALI</button>
+    </div>
+
+</div>
+
+
+</div>
+
+<script>
+
+// 1. Tetapan permainan
+
+let score = 0;
+let xp = 0;
+let attemptedCount = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+let questionCount = 0;
+let correctAnswer = 0;
+let lives = 3;
+let timeLeft = 60;
+let timerInterval = null;
+let answered = false;
+
+const totalQuestions = 10;
+
+let numberLimit = 5;
+
+
+// 2. Dapatkan elemen HTML
+
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const feedbackElement = document.getElementById("feedback");
+const nextButton = document.getElementById("nextBtn");
+
+
+// 3. Mula permainan
+
+document.getElementById("startBtn").addEventListener("click", function() {
+
+    startGame();
+
+});
+
+
+function startGame() {
+
+    // Dapatkan maklumat murid
+    studentName = document.getElementById("studentName").value.trim();
+    studentClass = document.getElementById("studentClass").value.trim();
+
+    // Semak maklumat murid
+    if (studentName === "" || studentClass === "") {
+        alert("Sila masukkan nama dan kelas murid terlebih dahulu!");
+        return;
+    }
+
+    // Tetapkan semula permainan
+    score = 0;
+    xp = 0;
+    attemptedCount = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    questionCount = 0;
+    lives = 3;
+    timeLeft = 60;
+
+    numberLimit = Number(
+        document.getElementById("level").value
+    );
+
+    document.getElementById("startArea").style.display = "none";
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("resultArea").style.display = "none";
+
+    updateStats();
+    showQuestion();
+    startTimer();
+}
+
+
+// 4. Paparkan soalan
+
+function showQuestion() {
+
+    answered = false;
+
+    feedbackElement.textContent = "";
+
+    nextButton.hidden = true;
+
+    document.getElementById("progress").textContent =
+        "Soalan " + (questionCount + 1) +
+        " daripada " + totalQuestions;
+
+    let a = Math.floor(Math.random() * numberLimit) + 1;
+
+    let b = Math.floor(Math.random() * numberLimit) + 1;
+
+    correctAnswer = a * b;
+
+    questionElement.textContent = a + " × " + b + " = ?";
+
+    let choices = [correctAnswer];
+
+    while (choices.length < 4) {
+
+        let wrongAnswer = Math.floor(Math.random() * 144) + 1;
+
+        if (!choices.includes(wrongAnswer)) {
+            choices.push(wrongAnswer);
+        }
+
+    }
+
+    choices.sort(() => Math.random() - 0.5);
+
+    optionsElement.innerHTML = "";
+
+    choices.forEach(function(choice) {
+
+        let button = document.createElement("button");
+
+        button.textContent = choice;
+
+        button.addEventListener("click", function() {
+
+            checkAnswer(choice);
+
+        });
+
+        optionsElement.appendChild(button);
+
+    });
+
+}
+
+
+// 5. Semak jawapan
+
+
+
+function checkAnswer(answer) {
+
+    if (answered) return;
+
+    answered = true;
+
+    // Kira jumlah soalan dijawab
+    attemptedCount++;
+
+    const allButtons = optionsElement.querySelectorAll("button");
+
+    allButtons.forEach(function(button) {
+
+        button.disabled = true;
+
+        if (Number(button.textContent) === correctAnswer) {
+            button.style.background = "#16a34a";
+        }
+
+    });
+
+    // Semak jawapan murid
+    if (answer === correctAnswer) {
+
+        score++;
+        xp += 10;
+        correctCount++;
+
+        feedbackElement.textContent = "Betul! Syabas! 🎉";
+        feedbackElement.style.color = "#16a34a";
+
+    } else {
+
+        lives--;
+        wrongCount++;
+
+        feedbackElement.textContent =
+            "Tidak tepat! Jawapan: " + correctAnswer;
+
+        feedbackElement.style.color = "#dc2626";
+
+    }
+
+    questionCount++;
+
+    updateStats();
+
+    if (lives === 0) {
+
+        finishGame();
+
+    } else {
+
+        nextButton.hidden = false;
+
+        if (questionCount === totalQuestions) {
+            nextButton.textContent = "Lihat Keputusan";
+        } else {
+            nextButton.textContent = "Soalan Seterusnya";
+        }
+
+    }
+
+}
+
+// 6. Kemaskini markah dan nyawa
+
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+    
+    document.getElementById("xp").textContent = xp;
+    
+    document.getElementById("lives").textContent = lives;
+
+    document.getElementById("timer").textContent = timeLeft;
+
+    updateRewardLevel();
+}
+function updateRewardLevel() {
+    let reward = "BRONZE";
+    let rewardColor = "#92400e";
+    let rewardBackground = "#fef3c7";
+    let rewardBorder = "#f59e0b";
+
+    if (xp >= 200) {
+        reward = "💎 PLATINUM";
+        rewardColor = "#334155";
+        rewardBackground = "#e2e8f0";
+        rewardBorder = "#94a3b8";
+
+    } else if (xp >= 100) {
+        reward = "🥇 GOLD";
+        rewardColor = "#854d0e";
+        rewardBackground = "#fef3c7";
+        rewardBorder = "#eab308";
+
+    } else if (xp >= 50) {
+        reward = "🥈 SILVER";
+        rewardColor = "#475569";
+        rewardBackground = "#f1f5f9";
+        rewardBorder = "#94a3b8";
+
+    } else {
+        reward = "🥉 BRONZE";
+    }
+
+    let badge = document.getElementById("rewardLevel");
+
+    badge.textContent = reward;
+    badge.style.color = rewardColor;
+    badge.style.background = rewardBackground;
+    badge.style.border = "2px solid " + rewardBorder;
+}
+
+// 7. Sistem pemasa
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        updateStats();
+
+        if (timeLeft <= 0) {
+
+            finishGame();
+
+        }
+
+    }, 1000);
+
+}
+
+
+// 8. Soalan seterusnya
+
+nextButton.addEventListener("click", function() {
+
+    if (questionCount < totalQuestions) {
+
+        showQuestion();
+
+    } else {
+
+        finishGame();
+
+    }
+
+});
+
+
+// 9. Tamat permainan dan simpan rekod terbaik
+
+function finishGame() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("resultArea").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+    "Markah anda: " + score + " / " + attemptedCount;
+
+
+    // Paparkan jumlah soalan dijawab
+    document.getElementById("attemptedResult").textContent =
+        attemptedCount;
+
+    // Paparkan jumlah jawapan betul
+    document.getElementById("correctResult").textContent =
+        correctCount;
+
+    // Paparkan jumlah jawapan salah
+    document.getElementById("wrongResult").textContent =
+        wrongCount;
+
+    // Kira peratus ketepatan
+    let accuracy = 0;
+
+    if (attemptedCount > 0) {
+        accuracy = Math.round(
+            (correctCount / attemptedCount) * 100
+        );
+    }
+
+    document.getElementById("accuracyResult").textContent =
+        accuracy + "%";
+
+    // Tentukan gred pencapaian
+    let grade = "";
+    let summary = "";
+
+    if (accuracy >= 90) {
+        grade = "A - CEMERLANG";
+        summary = "Tahniah! Penguasaan fakta asas darab sangat baik.";
+
+    } else if (accuracy >= 80) {
+        grade = "B - BAIK";
+        summary = "Bagus! Teruskan latihan untuk meningkatkan penguasaan.";
+
+    } else if (accuracy >= 60) {
+        grade = "C - MEMUASKAN";
+        summary = "Teruskan usaha dan buat lebih banyak latihan.";
+
+    } else {
+        grade = "D - PERLU BIMBINGAN";
+        summary = "Murid memerlukan latihan dan bimbingan tambahan.";
+    }
+
+    document.getElementById("gradeResult").textContent = grade;
+
+document.getElementById("summaryResult").textContent = summary;
+
+// SIMPAN REKOD PRESTASI MURID
+saveStudentRecord(accuracy, grade);
+
+let best = Number(
+    localStorage.getItem("rekodBijakSifir") || 0
+);
+
+    if (score > best) {
+
+        best = score;
+
+        localStorage.setItem("rekodBijakSifir", best);
+
+    }
+
+    document.getElementById("bestScore").textContent =
+        "🏆 Rekod terbaik: " + best + " / " + totalQuestions;
+
+}
+
+
+// 10. Main semula
+
+document.getElementById("restartBtn").addEventListener("click", function() {
+
+    document.getElementById("resultArea").style.display = "none";
+
+    document.getElementById("startArea").style.display = "block";
+
+});
+
+function saveStudentRecord(accuracy, grade) {
+
+    // Ambil rekod sedia ada
+    let records = JSON.parse(
+        localStorage.getItem("rekodMuridBijakSifir") || "[]"
+    );
+
+    // Sediakan rekod murid
+    let newRecord = {
+        name: studentName,
+        className: studentClass,
+        dateTime: new Date().toLocaleString("ms-MY"),
+        score: score,
+        attempted: attemptedCount,
+        correct: correctCount,
+        wrong: wrongCount,
+        accuracy: accuracy,
+        xp: xp,
+        reward: document.getElementById("rewardLevel").textContent,
+        grade: grade
+        
+    };
+
+    // Masukkan rekod baharu
+    records.push(newRecord);
+
+    // Simpan dalam pelayar
+    localStorage.setItem(
+        "rekodMuridBijakSifir",
+        JSON.stringify(records)
+    );
+
+    console.log("Rekod murid berjaya disimpan!");
+}
+
+// FUNGSI DASHBOARD ANALISIS GURU
+
+function updateTeacherDashboard(records) {
+
+    // Jumlah rekod permainan
+    document.getElementById("totalRecords").textContent =
+        records.length;
+
+    // Kira jumlah murid unik berdasarkan nama dan kelas
+    let uniqueStudents = new Set(
+        records.map(function(record) {
+            return record.name.toLowerCase().trim() + "|" +
+                   record.className.toLowerCase().trim();
+        })
+    );
+
+    document.getElementById("totalStudents").textContent =
+        uniqueStudents.size;
+        // ANALISIS BILANGAN MURID MENGIKUT GRED
+
+let countA = 0;
+let countB = 0;
+let countC = 0;
+let countD = 0;
+
+records.forEach(function(record) {
+
+    if (record.grade.startsWith("A")) {
+        countA++;
+
+    } else if (record.grade.startsWith("B")) {
+        countB++;
+
+    } else if (record.grade.startsWith("C")) {
+        countC++;
+
+    } else if (record.grade.startsWith("D")) {
+        countD++;
+    }
+
+});
+
+document.getElementById("gradeA").textContent = countA;
+document.getElementById("gradeB").textContent = countB;
+document.getElementById("gradeC").textContent = countC;
+document.getElementById("gradeD").textContent = countD;
+// ANALISIS TOP 5 MURID TERBAIK
+
+let studentRanking = {};
+
+records.forEach(function(record) {
+
+    let key = record.name.toLowerCase().trim() + "|" +
+              record.className.toLowerCase().trim();
+
+    if (!studentRanking[key] ||
+        record.score > studentRanking[key].score ||
+        (record.score === studentRanking[key].score &&
+         record.accuracy > studentRanking[key].accuracy)) {
+
+        studentRanking[key] = record;
+    }
+
+});
+
+let topStudents = Object.values(studentRanking);
+
+topStudents.sort(function(a, b) {
+
+    if (b.score !== a.score) {
+        return b.score - a.score;
+    }
+
+    return b.accuracy - a.accuracy;
+
+});
+
+topStudents = topStudents.slice(0, 5);
+
+let topBody = document.getElementById("topStudentsBody");
+
+topBody.innerHTML = "";
+
+topStudents.forEach(function(student, index) {
+
+    let row = topBody.insertRow();
+
+    let values = [
+        index + 1,
+        student.name,
+        student.className,
+        student.score + "/" + student.attempted,
+        student.accuracy + "%",
+        (student.xp || 0) + " XP",
+        student.reward || "—"
+    ];
+
+    values.forEach(function(value) {
+
+        let cell = row.insertCell();
+        cell.textContent = value;
+
+    });
+
+});// ANALISIS PRESTASI MENGIKUT KELAS
+
+let classData = {};
+
+records.forEach(function(record) {
+
+    let className = record.className.trim();
+    let studentKey = record.name.toLowerCase().trim();
+
+    if (!classData[className]) {
+        classData[className] = {};
+    }
+
+    let existing = classData[className][studentKey];
+
+    // Ambil rekod terbaik setiap murid
+    if (!existing ||
+        record.score > existing.score ||
+        (record.score === existing.score &&
+         record.accuracy > existing.accuracy)) {
+
+        classData[className][studentKey] = record;
+    }
+
+});
+
+let classBody = document.getElementById("classAnalysisBody");
+
+classBody.innerHTML = "";
+
+Object.keys(classData).sort().forEach(function(className) {
+
+    let students = Object.values(classData[className]);
+
+    let totalScore = 0;
+    let totalAccuracy = 0;
+
+    students.forEach(function(student) {
+        totalScore += Number(student.score) || 0;
+        totalAccuracy += Number(student.accuracy) || 0;
+    });
+
+    let averageScore = (totalScore / students.length).toFixed(1);
+    let averageAccuracy = Math.round(totalAccuracy / students.length);
+
+    let row = classBody.insertRow();
+
+    let values = [
+        className,
+        students.length,
+        averageScore,
+        averageAccuracy + "%"
+    ];
+
+    values.forEach(function(value) {
+        let cell = row.insertCell();
+        cell.textContent = value;
+    });
+
+});
+    // Kira purata ketepatan
+    let totalAccuracy = 0;
+
+    records.forEach(function(record) {
+        totalAccuracy += Number(record.accuracy) || 0;
+    });
+
+    let average = 0;
+
+    if (records.length > 0) {
+        average = Math.round(totalAccuracy / records.length);
+    }
+
+    document.getElementById("averageAccuracy").textContent =
+        average + "%";
+
+    // Kira jumlah soalan dijawab
+    let totalQuestions = 0;
+
+    records.forEach(function(record) {
+        totalQuestions += Number(record.attempted) || 0;
+    });
+
+    document.getElementById("totalAttempts").textContent =
+        totalQuestions;
+}
+// PAPARKAN REKOD PRESTASI MURID
+
+function displayStudentRecords(searchTerm = "") {
+
+    // Ambil rekod daripada localStorage
+    let records = JSON.parse(
+        localStorage.getItem("rekodMuridBijakSifir") || "[]"
+    );
+    updateTeacherDashboard(records);
+
+    // Dapatkan ruang jadual
+    let tableBody = document.getElementById("recordTableBody");
+    // Tapis rekod berdasarkan nama murid
+let filteredRecords = records.filter(function(record) {
+    return record.name.toLowerCase().includes(
+        searchTerm.toLowerCase()
+    );
+});
+
+    // Kosongkan jadual
+    tableBody.innerHTML = "";
+
+    // Paparkan jika tiada rekod
+    if (filteredRecords.length === 0) {
+        let row = tableBody.insertRow();
+        let cell = row.insertCell();
+
+        cell.colSpan = 6;
+        cell.textContent = "Tiada rekod murid.";
+        return;
+    }
+
+// SUSUN RANKING MURID
+filteredRecords.sort(function(a, b) {
+
+    // Markah tertinggi didahulukan
+    if (b.score !== a.score) {
+        return b.score - a.score;
+    }
+
+    // Jika markah sama, ketepatan tertinggi didahulukan
+    return b.accuracy - a.accuracy;
+
+});
+
+    // Masukkan setiap rekod ke dalam jadual
+    filteredRecords.forEach(function(record, index) {
+
+    let row = tableBody.insertRow();
+
+    let values = [
+         index + 1,
+         record.name,
+        record.className,
+        record.score + "/" + record.attempted,
+        record.accuracy + "%",
+        (record.xp || 0) + " XP",
+        record.reward || "—",
+        record.grade
+    ];
+
+    values.forEach(function(value) {
+
+        let cell = row.insertCell();
+        cell.textContent = value;
+
+    });
+
+    // Bina butang PADAM
+    let actionCell = row.insertCell();
+
+    let deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "🗑️ PADAM";
+
+    deleteButton.style.backgroundColor = "#dc2626";
+    deleteButton.style.color = "white";
+    deleteButton.style.padding = "8px";
+    deleteButton.style.border = "none";
+    deleteButton.style.borderRadius = "5px";
+    deleteButton.style.cursor = "pointer";
+
+    actionCell.appendChild(deleteButton);
+    // Fungsi padam rekod
+deleteButton.addEventListener("click", function() {
+
+    let confirmation = confirm(
+        "Adakah anda pasti mahu memadam rekod " + record.name + "?"
+    );
+
+    if (confirmation) {
+
+        let originalIndex = records.indexOf(record);
+
+        if (originalIndex !== -1) {
+
+            records.splice(originalIndex, 1);
+
+            localStorage.setItem(
+                "rekodMuridBijakSifir",
+                JSON.stringify(records)
+            );
+
+            alert("Rekod murid berjaya dipadam!");
+
+            displayStudentRecords(
+                document.getElementById("searchRecord").value
+            );
+
+        }
+
+    }
+
+});
+
+});
+}
+
+
+// BUTANG LIHAT REKOD
+
+document.getElementById("viewRecordsBtn")
+.addEventListener("click", function() {
+
+    displayStudentRecords();
+
+    document.getElementById("startArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("recordsArea").style.display = "block";
+
+});
+
+
+// BUTANG KEMBALI
+
+document.getElementById("backBtn")
+.addEventListener("click", function() {
+
+    document.getElementById("recordsArea").style.display = "none";
+    document.getElementById("startArea").style.display = "block";
+
+});
+
+// FUNGSI CARIAN NAMA MURID
+
+document.getElementById("searchRecord")
+.addEventListener("input", function() {
+
+    displayStudentRecords(this.value);
+
+});
+// Fungsi kosongkan semua rekod murid
+document.getElementById("clearRecordsBtn")
+.addEventListener("click", function() {
+
+    let confirmation = confirm(
+        "AMARAN! Adakah anda pasti mahu memadam SEMUA rekod murid?"
+    );
+
+    if (confirmation) {
+
+        localStorage.removeItem("rekodMuridBijakSifir");
+
+        alert("Semua rekod murid berjaya dikosongkan!");
+
+        displayStudentRecords(
+            document.getElementById("searchRecord").value
+        );
+
+    }
+
+});
+// Fungsi eksport rekod murid ke CSV
+document.getElementById("exportRecordsBtn")
+.addEventListener("click", function() {
+
+    let records = JSON.parse(
+        localStorage.getItem("rekodMuridBijakSifir") || "[]"
+    );
+
+    if (records.length === 0) {
+        alert("Tiada rekod murid untuk dieksport!");
+        return;
+    }
+
+    let csv = "Nama,Kelas,Tarikh,Markah,Soalan,Dijawab Betul,Dijawab Salah,Ketepatan,XP,Ganjaran,Gred\n";
+
+    records.forEach(function(record) {
+
+        let row = [
+            record.name,
+            record.className,
+            record.dateTime,
+            record.score,
+            record.attempted,
+            record.correct,
+            record.wrong,
+            record.accuracy + "%",
+            record.xp || 0,
+            record.reward || "—",
+            record.grade
+        ];
+
+        let escapedRow = row.map(function(value) {
+            return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+        });
+
+        csv += escapedRow.join(",") + "\n";
+
+    });
+
+    let blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    let url = URL.createObjectURL(blob);
+
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Rekod_Prestasi_Murid.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    alert("Rekod murid berjaya dieksport!");
+
+});
+</script>
+
+</body>
+</html>
