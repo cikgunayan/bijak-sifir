@@ -684,6 +684,7 @@ function startGame() {
     questionCount = 0;
     lives = 3;
     timeLeft = 60;
+    quizStartTime = Date.now();
 
     currentLevel = Number(document.getElementById("level").value);
     currentSet = document.getElementById("questionSet").value;
