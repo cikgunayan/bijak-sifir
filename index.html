@@ -5,8 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BIJAK SIFIR </title>
-<title>CIKGU NAYAN </title>
+<title>BIJAK SIFIR SKTAR</title>
 
 <style>
     body {
@@ -220,13 +219,19 @@ button:disabled {
 
 <div class="container">
 
-    <h1>🧮 BIJAK SIFIR CIKGU NAYAN</h1>
-    
+    <h1>🧮 BIJAK SIFIR SKTAR</h1>
     <h3>Cabaran Fakta Asas Darab</h3>
 
     <div id="startArea">
 
         <h3>👨‍🎓 PENDAFTARAN PESERTA</h3>
+        <div style="background:#fff7ed; border:1px solid #fdba74; color:#9a3412; padding:12px; margin:12px auto; border-radius:10px; max-width:650px; text-align:left; line-height:1.5;">
+            <strong>📌 NOTA KEPADA PEMAIN</strong><br>
+            <ol style="margin:8px 0 0; padding-left:22px;">
+                <li>Pemain perlu menjawab <strong>Set A</strong> terlebih dahulu. Set B hanya dibuka selepas memperoleh sekurang-kurangnya 9/10 dalam Set A. Set C pula dibuka selepas memperoleh sekurang-kurangnya 9/10 dalam Set B.</li>
+                <li>Pemain digalakkan untuk bermula pada <strong>Tahap 1 (Asas)</strong> terlebih dahulu.</li>
+            </ol>
+        </div>
 
         <label for="studentName">Nama Peserta:</label>
         <input
@@ -250,16 +255,20 @@ button:disabled {
 
         <br>
 
-        <label for="studentClass">Kelas:</label>
+        <label for="studentClass">Tahun:</label>
         <input
             type="text"
             id="studentClass"
-            placeholder="Contoh: 4 Bestari"
+            placeholder="Contoh: Tahun 4"
             style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
         >
 
         <br><br>
         <button id="continueBtn">SETERUSNYA</button>
+        <br><br>
+        <button id="viewRecordsBtn" type="button">📊 LIHAT REKOD MURID (ADMIN GURU)</button>
+        <br><br>
+        <button id="viewPublicRecordsBtn" type="button">🏆 LIHAT KEDUDUKAN PEMAIN</button>
     </div>
 
     <div id="levelArea" style="display:none">
@@ -267,22 +276,28 @@ button:disabled {
         <h3>🎮 PILIH TAHAP PERMAINAN</h3>
         <p id="playerProfileSummary"></p>
 
-        <label for="level">Tahap Kesukaran:</label>
+        <label for="level">Tahap Permainan:</label>
         <br>
         <select id="level">
-            <option value="5">Tahap 1 - Asas</option>
-            <option value="10">Tahap 2 - Sederhana</option>
-            <option value="12">Tahap 3 - Lanjutan</option>
+            <option value="1">Tahap 1 - Asas (Sifir 1, 2, 3)</option>
+            <option value="2">Tahap 2 - Sederhana (Sifir 4, 5, 6)</option>
+            <option value="3">Tahap 3 - Sukar (Sifir 7, 8, 9, 10)</option>
+            <option value="4">Tahap 4 - Mencabar (Mencari anu)</option>
         </select>
-
-        <p>⏱️ Masa: 60 saat</p>
-        <p>❤️ Nyawa: 3</p>
+        <br><br>
+        <label for="questionSet">Pilih Set Soalan:</label>
+        <br>
+        <select id="questionSet">
+            <option value="A">Set A</option>
+            <option value="B" disabled>Set B - Belum dibuka</option>
+            <option value="C" disabled>Set C - Belum dibuka</option>
+        </select>
+        <p id="setProgressInfo">Jawab sekurang-kurangnya 9 daripada 10 soalan dengan betul untuk membuka set seterusnya.</p>
+        <p>📝 Setiap set mengandungi 10 soalan dan 4 pilihan jawapan.</p>
 
         <button id="startBtn">MULA BERMAIN</button>
         <br><br>
         <button id="changePlayerBtn" type="button">TUKAR PESERTA</button>
-        <br><br>
-        <button id="viewRecordsBtn">📊 LIHAT REKOD MURID</button>
     </div>
 
     <div id="quizArea" style="display:none">
@@ -355,6 +370,50 @@ button:disabled {
 
 </div>
 
+<!-- PAPARAN REKOD PEMAIN: BACA SAHAJA -->
+<div id="publicRecordsArea" style="display:none">
+    <h2>🏆 KEDUDUKAN PEMAIN BIJAK SIFIR</h2>
+    <p>📖 Paparan ini untuk melihat pencapaian sahaja. Tiada fungsi mengubah atau memadam rekod.</p>
+    <p id="publicRecordsNote" style="font-size:13px;color:#64748b;"></p>
+
+    <h3>1. 📊 ANALISIS PENCAPAIAN MENGIKUT GRED</h3>
+    <div class="dashboard">
+        <div class="dashboard-card"><h2 id="publicGradeA" style="color:#16a34a;">0</h2><p>A - Cemerlang</p></div>
+        <div class="dashboard-card"><h2 id="publicGradeB" style="color:#2563eb;">0</h2><p>B - Baik</p></div>
+        <div class="dashboard-card"><h2 id="publicGradeC" style="color:#d97706;">0</h2><p>C - Memuaskan</p></div>
+        <div class="dashboard-card"><h2 id="publicGradeD" style="color:#dc2626;">0</h2><p>D - Perlu Bimbingan</p></div>
+    </div>
+
+    <h3>2. 🥇 TOP 5 MURID TERBAIK</h3>
+    <div class="records-table-container">
+        <table class="records-table">
+            <thead><tr><th>Kedudukan</th><th>Nama</th><th>Sekolah</th><th>Tahun</th><th>Tahap</th><th>Set</th><th>Markah</th><th>Ketepatan</th><th>XP</th><th>Ganjaran</th></tr></thead>
+            <tbody id="publicTopStudentsBody"></tbody>
+        </table>
+    </div>
+
+    <h3>3. 🏫 ANALISIS PRESTASI MENGIKUT TAHUN</h3>
+    <div class="records-table-container">
+        <table class="records-table">
+            <thead><tr><th>Sekolah</th><th>Tahun</th><th>Jumlah Murid</th><th>Purata Markah</th><th>Purata Ketepatan</th></tr></thead>
+            <tbody id="publicClassAnalysisBody"></tbody>
+        </table>
+    </div>
+
+    <h3>📋 SENARAI KEDUDUKAN PEMAIN</h3>
+    <div class="records-table-container">
+        <table class="records-table">
+            <thead><tr>
+                <th>Kedudukan</th><th>Nama</th><th>Sekolah</th><th>Tahun</th><th>Tahap</th><th>Set</th>
+                <th>Markah</th><th>Ketepatan</th><th>XP</th><th>Ganjaran</th><th>Gred</th>
+            </tr></thead>
+            <tbody id="publicRecordTableBody"></tbody>
+        </table>
+    </div>
+    <br>
+    <button id="closePublicRecordsBtn" type="button">⬅️ KEMBALI</button>
+</div>
+
 <!-- PAPARAN REKOD MURID -->
 
 <div id="recordsArea" style="display:none">
@@ -424,7 +483,7 @@ button:disabled {
                 <th>Kedudukan</th>
                 <th>Nama</th>
                 <th>Sekolah</th>
-                <th>Kelas</th>
+                <th>Tahun</th>
                 <th>Markah</th>
                 <th>Ketepatan</th>
                 <th>XP</th>
@@ -449,7 +508,7 @@ button:disabled {
         <thead>
             <tr>
                 <th>Sekolah</th>
-                <th>Kelas</th>
+                <th>Tahun</th>
                 <th>Jumlah Murid</th>
                 <th>Purata Markah</th>
                 <th>Purata Ketepatan</th>
@@ -490,7 +549,7 @@ style="background-color:#15803d; color:white; padding:10px; border:none; border-
                     <th>Kedudukan</th>
                     <th>Nama</th>
                     <th>Sekolah</th>
-                    <th>Kelas</th>
+                    <th>Tahun</th>
                     <th>Markah</th>
                     <th>Ketepatan</th>
                     <th>XP</th>
@@ -506,7 +565,7 @@ style="background-color:#15803d; color:white; padding:10px; border:none; border-
 
         </table>
 <br>
-<button id="backBtn">KEMBALI</button>
+<button id="backBtn">🔒 LOG KELUAR ADMIN</button>
     </div>
 
 </div>
@@ -534,11 +593,20 @@ let answered = false;
 const totalQuestions = 10;
 
 let numberLimit = 5;
+let currentLevel = 1;
+let currentSet = "A";
+let currentQuestions = [];
+let currentQuestionData = null;
+let levelProgress = {};
 
 // Maklumat peserta semasa
 let studentName = "";
 let studentSchool = "";
 let studentClass = "";
+
+// Kawalan asas ADMIN (tukar kata laluan sebelum edaran)
+const ADMIN_PASSWORD = "BIJAKADMIN2026";
+let adminSession = false;
 
 
 // 2. Dapatkan elemen HTML
@@ -559,7 +627,7 @@ document.getElementById("continueBtn").addEventListener("click", function() {
     studentClass = document.getElementById("studentClass").value.trim();
 
     if (studentName === "" || studentSchool === "" || studentClass === "") {
-        alert("Sila lengkapkan nama peserta, nama sekolah dan kelas.");
+        alert("Sila lengkapkan nama peserta, nama sekolah dan tahun.");
         return;
     }
 
@@ -568,6 +636,7 @@ document.getElementById("continueBtn").addEventListener("click", function() {
 
     document.getElementById("startArea").style.display = "none";
     document.getElementById("levelArea").style.display = "block";
+    updateSetOptions();
 });
 
 // HALAMAN 2: Mula permainan selepas tahap dipilih
@@ -602,9 +671,10 @@ function startGame() {
     lives = 3;
     timeLeft = 60;
 
-    numberLimit = Number(
-        document.getElementById("level").value
-    );
+    currentLevel = Number(document.getElementById("level").value);
+    currentSet = document.getElementById("questionSet").value;
+    levelProgress = getLevelProgress();
+    currentQuestions = buildQuestionSet(currentLevel, currentSet);
 
     document.getElementById("levelArea").style.display = "none";
     document.getElementById("startArea").style.display = "none";
@@ -613,66 +683,126 @@ function startGame() {
 
     updateStats();
     showQuestion();
-    startTimer();
 }
 
 
 // 4. Paparkan soalan
 
-function showQuestion() {
-
-    answered = false;
-
-    feedbackElement.textContent = "";
-
-    nextButton.hidden = true;
-
-    document.getElementById("progress").textContent =
-        "Soalan " + (questionCount + 1) +
-        " daripada " + totalQuestions;
-
-    let a = Math.floor(Math.random() * numberLimit) + 1;
-
-    let b = Math.floor(Math.random() * numberLimit) + 1;
-
-    correctAnswer = a * b;
-
-    questionElement.textContent = a + " × " + b + " = ?";
-
-    let choices = [correctAnswer];
-
-    while (choices.length < 4) {
-
-        let wrongAnswer = Math.floor(Math.random() * 144) + 1;
-
-        if (!choices.includes(wrongAnswer)) {
-            choices.push(wrongAnswer);
-        }
-
+function shuffleArray(items) {
+    // Fisher-Yates: mengacak susunan tanpa mengubah atau menggandakan item.
+    const shuffled = items.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-
-    choices.sort(() => Math.random() - 0.5);
-
-    optionsElement.innerHTML = "";
-
-    choices.forEach(function(choice) {
-
-        let button = document.createElement("button");
-
-        button.textContent = choice;
-
-        button.addEventListener("click", function() {
-
-            checkAnswer(choice);
-
-        });
-
-        optionsElement.appendChild(button);
-
-    });
-
+    return shuffled;
 }
 
+function buildQuestionSet(level, setName) {
+    // Setiap set dibina secara rawak daripada bank soalan tahap berkenaan.
+    // Pemilihan dibuat tanpa pengulangan soalan dalam set yang sama.
+    const factorsByLevel = {
+        1: [1, 2, 3],
+        2: [4, 5, 6],
+        3: [7, 8, 9, 10]
+    };
+
+    let questionBank = [];
+
+    if (level <= 3) {
+        // Contoh: Tahap 1 menggunakan sifir 1, 2 dan 3 didarab dengan 1 hingga 10.
+        factorsByLevel[level].forEach(a => {
+            for (let b = 1; b <= 10; b++) {
+                questionBank.push({
+                    type: 'multiply',
+                    a: a,
+                    b: b,
+                    answer: a * b
+                });
+            }
+        });
+    } else {
+        // Tahap 4: cari anu bagi semua fakta darab 1 hingga 10.
+        // Kedua-dua bentuk anu kiri dan anu kanan disediakan.
+        for (let a = 1; a <= 10; a++) {
+            for (let b = 1; b <= 10; b++) {
+                questionBank.push({ type: 'missing', a, b, answer: a, missing: 'a' });
+                questionBank.push({ type: 'missing', a, b, answer: b, missing: 'b' });
+            }
+        }
+    }
+
+    // Ambil 10 soalan berlainan selepas bank soalan diacak.
+    // Soalan tidak berulang dalam set yang sedang dimainkan.
+    return shuffleArray(questionBank).slice(0, totalQuestions);
+}
+
+function getProgressKey() {
+    return 'bijakSifirProgress_' + [studentName, studentSchool, studentClass].join('|').toLowerCase();
+}
+function getLevelProgress() {
+    try { return JSON.parse(localStorage.getItem(getProgressKey()) || '{}'); }
+    catch(e) { return {}; }
+}
+function updateSetOptions() {
+    const progress = getLevelProgress();
+    const level = Number(document.getElementById('level').value);
+    const unlocked = progress[level] || ['A'];
+    const select = document.getElementById('questionSet');
+    Array.from(select.options).forEach(option => {
+        const isOpen = unlocked.includes(option.value);
+        option.disabled = !isOpen;
+        option.textContent = isOpen ? 'Set ' + option.value : 'Set ' + option.value + ' - Belum dibuka';
+    });
+    if (!unlocked.includes(select.value)) select.value = 'A';
+    document.getElementById('setProgressInfo').textContent =
+        'Set dibuka: ' + unlocked.join(', ') + '. Jawab sekurang-kurangnya 9 daripada 10 soalan dengan betul untuk membuka set seterusnya.';
+}
+document.getElementById('level').addEventListener('change', updateSetOptions);
+document.getElementById('questionSet').addEventListener('change', function(){
+    const progress = getLevelProgress();
+    const unlocked = progress[Number(document.getElementById('level').value)] || ['A'];
+    if (!unlocked.includes(this.value)) this.value = 'A';
+});
+document.getElementById('continueBtn').addEventListener('click', function(){ setTimeout(updateSetOptions, 0); });
+
+function makeChoices(answer, type) {
+    const choices = [answer];
+    const offsets = type === 'missing' ? [-2,-1,1,2,3,-3] : [-3,-2,-1,1,2,3,-4,4];
+    offsets.forEach(offset => {
+        const candidate = answer + offset;
+        if (candidate > 0 && !choices.includes(candidate) && choices.length < 4) choices.push(candidate);
+    });
+    while (choices.length < 4) {
+        const candidate = answer + choices.length + 3;
+        if (!choices.includes(candidate)) choices.push(candidate);
+    }
+    return choices.sort(() => Math.random() - 0.5);
+}
+
+function showQuestion() {
+    answered = false;
+    feedbackElement.textContent = '';
+    nextButton.hidden = true;
+    currentQuestionData = currentQuestions[questionCount];
+    document.getElementById('progress').textContent = 'Soalan ' + (questionCount+1) + ' daripada 10 | Tahap ' + currentLevel + ' - Set ' + currentSet;
+    if (currentQuestionData.type === 'multiply') {
+        questionElement.textContent = currentQuestionData.a + ' × ' + currentQuestionData.b + ' = ?';
+    } else if (currentQuestionData.missing === 'a') {
+        questionElement.textContent = '□ × ' + currentQuestionData.b + ' = ' + (currentQuestionData.a*currentQuestionData.b);
+    } else {
+        questionElement.textContent = currentQuestionData.a + ' × □ = ' + (currentQuestionData.a*currentQuestionData.b);
+    }
+    correctAnswer = currentQuestionData.answer;
+    const choices = makeChoices(correctAnswer, currentQuestionData.type);
+    optionsElement.innerHTML = '';
+    choices.forEach(choice => {
+        const button = document.createElement('button');
+        button.textContent = choice;
+        button.addEventListener('click', () => checkAnswer(choice));
+        optionsElement.appendChild(button);
+    });
+}
 
 // 5. Semak jawapan
 
@@ -711,7 +841,6 @@ function checkAnswer(answer) {
 
     } else {
 
-        lives--;
         wrongCount++;
 
         feedbackElement.textContent =
@@ -725,20 +854,11 @@ function checkAnswer(answer) {
 
     updateStats();
 
-    if (lives === 0) {
-
-        finishGame();
-
+    nextButton.hidden = false;
+    if (questionCount === totalQuestions) {
+        nextButton.textContent = "Lihat Keputusan";
     } else {
-
-        nextButton.hidden = false;
-
-        if (questionCount === totalQuestions) {
-            nextButton.textContent = "Lihat Keputusan";
-        } else {
-            nextButton.textContent = "Soalan Seterusnya";
-        }
-
+        nextButton.textContent = "Soalan Seterusnya";
     }
 
 }
@@ -896,6 +1016,18 @@ function finishGame() {
 
 document.getElementById("summaryResult").textContent = summary;
 
+// Buka set seterusnya hanya apabila sekurang-kurangnya 9/10 betul.
+let progress = getLevelProgress();
+if (!progress[currentLevel]) progress[currentLevel] = ['A'];
+if (correctCount >= 9) {
+    const nextSet = currentSet === 'A' ? 'B' : currentSet === 'B' ? 'C' : null;
+    if (nextSet && !progress[currentLevel].includes(nextSet)) progress[currentLevel].push(nextSet);
+    document.getElementById('summaryResult').textContent += ' Set ' + currentSet + ' lulus (' + correctCount + '/10). ' + (nextSet ? 'Set ' + nextSet + ' telah dibuka!' : 'Tahap ini selesai!');
+} else {
+    document.getElementById('summaryResult').textContent += ' Set ' + currentSet + ' belum lulus. Perlu sekurang-kurangnya 9/10. Cuba set ini sekali lagi.';
+}
+localStorage.setItem(getProgressKey(), JSON.stringify(progress));
+
 // SIMPAN REKOD PRESTASI MURID
 saveStudentRecord(accuracy, grade);
 
@@ -939,6 +1071,8 @@ function saveStudentRecord(accuracy, grade) {
         name: studentName,
         school: studentSchool,
         className: studentClass,
+        level: currentLevel,
+        setName: currentSet,
         dateTime: new Date().toLocaleString("ms-MY"),
         score: score,
         attempted: attemptedCount,
@@ -1056,7 +1190,9 @@ topStudents.forEach(function(student, index) {
         index + 1,
         student.name,
         student.school || "—",
-        student.className,
+        student.className || "—",
+        "Tahap " + (student.level || "—"),
+        "Set " + (student.setName || "—"),
         student.score + "/" + student.attempted,
         student.accuracy + "%",
         (student.xp || 0) + " XP",
@@ -1168,6 +1304,9 @@ Object.keys(classData).sort().forEach(function(groupKey) {
 
 function displayStudentRecords(searchTerm = "") {
 
+    // Sekat paparan rekod jika sesi admin tidak disahkan
+    if (!adminSession) return;
+
     // Ambil rekod daripada localStorage
     let records = JSON.parse(
         localStorage.getItem("rekodMuridBijakSifir") || "[]"
@@ -1251,6 +1390,11 @@ filteredRecords.sort(function(a, b) {
     // Fungsi padam rekod
 deleteButton.addEventListener("click", function() {
 
+    if (!adminSession) {
+        alert("Akses ditolak. Sila log masuk sebagai admin.");
+        return;
+    }
+
     let confirmation = confirm(
         "Adakah anda pasti mahu memadam rekod " + record.name + "?"
     );
@@ -1284,11 +1428,85 @@ deleteButton.addEventListener("click", function() {
 }
 
 
+// PAPARAN KEDUDUKAN PEMAIN - BACA SAHAJA (TIADA EDIT/PADAM)
+function displayPublicStudentRecords() {
+    const records = JSON.parse(localStorage.getItem("rekodMuridBijakSifir") || "[]");
+    const tableBody = document.getElementById("publicRecordTableBody");
+    tableBody.innerHTML = "";
+
+    // Gunakan pengiraan analisis sedia ada dan salin hasilnya ke paparan awam baca sahaja.
+    updateTeacherDashboard(records);
+    ["A", "B", "C", "D"].forEach(function(grade) {
+        document.getElementById("publicGrade" + grade).textContent =
+            document.getElementById("grade" + grade).textContent;
+    });
+    document.getElementById("publicTopStudentsBody").innerHTML =
+        document.getElementById("topStudentsBody").innerHTML;
+    document.getElementById("publicClassAnalysisBody").innerHTML =
+        document.getElementById("classAnalysisBody").innerHTML;
+
+    document.getElementById("publicRecordsNote").textContent =
+        "Paparan ini menunjukkan rekod yang tersimpan pada pelayar/peranti ini sahaja.";
+
+    const ranked = records.slice().sort(function(a, b) {
+        const scoreDiff = (Number(b.score) || 0) - (Number(a.score) || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
+    });
+
+    if (ranked.length === 0) {
+        const row = tableBody.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 11;
+        cell.textContent = "Belum ada rekod pemain pada peranti ini.";
+        return;
+    }
+
+    ranked.forEach(function(record, index) {
+        const row = tableBody.insertRow();
+        const values = [
+            index + 1, record.name || "—", record.school || "—", record.className || "—",
+            "Tahap " + (record.level || "—"), "Set " + (record.setName || "—"),
+            (Number(record.score) || 0) + "/" + (Number(record.attempted) || 0),
+            (Number(record.accuracy) || 0) + "%", (Number(record.xp) || 0) + " XP",
+            record.reward || "—", record.grade || "—"
+        ];
+        values.forEach(function(value) {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+    });
+}
+
+document.getElementById("viewPublicRecordsBtn").addEventListener("click", function() {
+    displayPublicStudentRecords();
+    document.getElementById("startArea").style.display = "none";
+    document.getElementById("levelArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("publicRecordsArea").style.display = "block";
+});
+
+document.getElementById("closePublicRecordsBtn").addEventListener("click", function() {
+    document.getElementById("publicRecordsArea").style.display = "none";
+    document.getElementById("startArea").style.display = "block";
+});
+
 // BUTANG LIHAT REKOD
 
 document.getElementById("viewRecordsBtn")
 .addEventListener("click", function() {
 
+    // Minta kata laluan sebelum membuka rekod dan fungsi pentadbir
+    const password = prompt("AKSES ADMIN GURU\nMasukkan kata laluan pentadbir:");
+
+    if (password === null) return;
+
+    if (password !== ADMIN_PASSWORD) {
+        alert("Kata laluan tidak tepat. Akses ditolak.");
+        return;
+    }
+
+    adminSession = true;
     displayStudentRecords();
 
     document.getElementById("levelArea").style.display = "none";
@@ -1304,8 +1522,11 @@ document.getElementById("viewRecordsBtn")
 document.getElementById("backBtn")
 .addEventListener("click", function() {
 
+    // Tamatkan sesi admin apabila keluar daripada halaman rekod
+    adminSession = false;
     document.getElementById("recordsArea").style.display = "none";
-    document.getElementById("levelArea").style.display = "block";
+    document.getElementById("startArea").style.display = "block";
+    document.getElementById("levelArea").style.display = "none";
 
 });
 
@@ -1320,6 +1541,11 @@ document.getElementById("searchRecord")
 // Fungsi kosongkan semua rekod murid
 document.getElementById("clearRecordsBtn")
 .addEventListener("click", function() {
+
+    if (!adminSession) {
+        alert("Akses ditolak. Sila log masuk sebagai admin.");
+        return;
+    }
 
     let confirmation = confirm(
         "AMARAN! Adakah anda pasti mahu memadam SEMUA rekod murid?"
@@ -1342,6 +1568,11 @@ document.getElementById("clearRecordsBtn")
 document.getElementById("exportRecordsBtn")
 .addEventListener("click", function() {
 
+    if (!adminSession) {
+        alert("Akses ditolak. Sila log masuk sebagai admin.");
+        return;
+    }
+
     let records = JSON.parse(
         localStorage.getItem("rekodMuridBijakSifir") || "[]"
     );
@@ -1351,7 +1582,7 @@ document.getElementById("exportRecordsBtn")
         return;
     }
 
-    let csv = "Nama,Sekolah,Kelas,Tarikh,Markah,Soalan,Dijawab Betul,Dijawab Salah,Ketepatan,XP,Ganjaran,Gred\n";
+    let csv = "Nama,Sekolah,Tahun,Tarikh,Markah,Soalan,Dijawab Betul,Dijawab Salah,Ketepatan,XP,Ganjaran,Gred\n";
 
     records.forEach(function(record) {
 
