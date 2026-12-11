@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BIJAK SIFIR SKTAR</title>
+<title>BIJAK SIFIR </title>
+<title>CIKGU NAYAN </title>
 
 <style>
     body {
@@ -219,37 +220,55 @@ button:disabled {
 
 <div class="container">
 
-    <h1>🧮 BIJAK SIFIR SKTAR</h1>
+    <h1>🧮 BIJAK SIFIR CIKGU NAYAN</h1>
+    
     <h3>Cabaran Fakta Asas Darab</h3>
 
     <div id="startArea">
 
-<h3>👨‍🎓 PROFIL MURID</h3>
+        <h3>👨‍🎓 PENDAFTARAN PESERTA</h3>
 
-<label for="studentName">Nama Murid:</label>
+        <label for="studentName">Nama Peserta:</label>
+        <input
+            type="text"
+            id="studentName"
+            autocomplete="name"
+            placeholder="Masukkan nama peserta"
+            style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
+        >
 
-<input
-    type="text"
-    id="studentName"
-    placeholder="Masukkan nama murid"
-    style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
->
+        <br>
 
-<br>
+        <label for="studentSchool">Nama Sekolah:</label>
+        <input
+            type="text"
+            id="studentSchool"
+            autocomplete="organization"
+            placeholder="Masukkan nama sekolah"
+            style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
+        >
 
-<label for="studentClass">Kelas:</label>
+        <br>
 
-<input
-    type="text"
-    id="studentClass"
-    placeholder="Contoh: 4 Bestari"
-    style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
->
+        <label for="studentClass">Kelas:</label>
+        <input
+            type="text"
+            id="studentClass"
+            placeholder="Contoh: 4 Bestari"
+            style="width:90%; padding:12px; margin:10px; border-radius:8px; border:1px solid #cbd5e1;"
+        >
 
-<br><br>
+        <br><br>
+        <button id="continueBtn">SETERUSNYA</button>
+    </div>
 
-        <p>Pilih tahap kesukaran:</p>
+    <div id="levelArea" style="display:none">
 
+        <h3>🎮 PILIH TAHAP PERMAINAN</h3>
+        <p id="playerProfileSummary"></p>
+
+        <label for="level">Tahap Kesukaran:</label>
+        <br>
         <select id="level">
             <option value="5">Tahap 1 - Asas</option>
             <option value="10">Tahap 2 - Sederhana</option>
@@ -261,7 +280,9 @@ button:disabled {
 
         <button id="startBtn">MULA BERMAIN</button>
         <br><br>
-<button id="viewRecordsBtn">📊 LIHAT REKOD MURID</button>
+        <button id="changePlayerBtn" type="button">TUKAR PESERTA</button>
+        <br><br>
+        <button id="viewRecordsBtn">📊 LIHAT REKOD MURID</button>
     </div>
 
     <div id="quizArea" style="display:none">
@@ -402,6 +423,7 @@ button:disabled {
             <tr>
                 <th>Kedudukan</th>
                 <th>Nama</th>
+                <th>Sekolah</th>
                 <th>Kelas</th>
                 <th>Markah</th>
                 <th>Ketepatan</th>
@@ -426,6 +448,7 @@ button:disabled {
 
         <thead>
             <tr>
+                <th>Sekolah</th>
                 <th>Kelas</th>
                 <th>Jumlah Murid</th>
                 <th>Purata Markah</th>
@@ -466,6 +489,7 @@ style="background-color:#15803d; color:white; padding:10px; border:none; border-
                 <tr>
                     <th>Kedudukan</th>
                     <th>Nama</th>
+                    <th>Sekolah</th>
                     <th>Kelas</th>
                     <th>Markah</th>
                     <th>Ketepatan</th>
@@ -511,6 +535,11 @@ const totalQuestions = 10;
 
 let numberLimit = 5;
 
+// Maklumat peserta semasa
+let studentName = "";
+let studentSchool = "";
+let studentClass = "";
+
 
 // 2. Dapatkan elemen HTML
 
@@ -522,22 +551,44 @@ const nextButton = document.getElementById("nextBtn");
 
 // 3. Mula permainan
 
+// HALAMAN 1: Semak pendaftaran dan pergi ke pemilihan tahap
+document.getElementById("continueBtn").addEventListener("click", function() {
+
+    studentName = document.getElementById("studentName").value.trim();
+    studentSchool = document.getElementById("studentSchool").value.trim();
+    studentClass = document.getElementById("studentClass").value.trim();
+
+    if (studentName === "" || studentSchool === "" || studentClass === "") {
+        alert("Sila lengkapkan nama peserta, nama sekolah dan kelas.");
+        return;
+    }
+
+    document.getElementById("playerProfileSummary").textContent =
+        "Peserta: " + studentName + " | " + studentSchool + " | " + studentClass;
+
+    document.getElementById("startArea").style.display = "none";
+    document.getElementById("levelArea").style.display = "block";
+});
+
+// HALAMAN 2: Mula permainan selepas tahap dipilih
 document.getElementById("startBtn").addEventListener("click", function() {
-
     startGame();
+});
 
+// Kembali ke pendaftaran untuk menukar peserta
+document.getElementById("changePlayerBtn").addEventListener("click", function() {
+    document.getElementById("levelArea").style.display = "none";
+    document.getElementById("startArea").style.display = "block";
 });
 
 
 function startGame() {
 
-    // Dapatkan maklumat murid
-    studentName = document.getElementById("studentName").value.trim();
-    studentClass = document.getElementById("studentClass").value.trim();
-
-    // Semak maklumat murid
-    if (studentName === "" || studentClass === "") {
-        alert("Sila masukkan nama dan kelas murid terlebih dahulu!");
+    // Maklumat peserta telah disahkan pada halaman pendaftaran.
+    if (!studentName || !studentSchool || !studentClass) {
+        alert("Sila lengkapkan pendaftaran peserta terlebih dahulu.");
+        document.getElementById("levelArea").style.display = "none";
+        document.getElementById("startArea").style.display = "block";
         return;
     }
 
@@ -555,6 +606,7 @@ function startGame() {
         document.getElementById("level").value
     );
 
+    document.getElementById("levelArea").style.display = "none";
     document.getElementById("startArea").style.display = "none";
     document.getElementById("quizArea").style.display = "block";
     document.getElementById("resultArea").style.display = "none";
@@ -871,7 +923,7 @@ document.getElementById("restartBtn").addEventListener("click", function() {
 
     document.getElementById("resultArea").style.display = "none";
 
-    document.getElementById("startArea").style.display = "block";
+    document.getElementById("levelArea").style.display = "block";
 
 });
 
@@ -885,6 +937,7 @@ function saveStudentRecord(accuracy, grade) {
     // Sediakan rekod murid
     let newRecord = {
         name: studentName,
+        school: studentSchool,
         className: studentClass,
         dateTime: new Date().toLocaleString("ms-MY"),
         score: score,
@@ -922,6 +975,7 @@ function updateTeacherDashboard(records) {
     let uniqueStudents = new Set(
         records.map(function(record) {
             return record.name.toLowerCase().trim() + "|" +
+                   (record.school || "").toLowerCase().trim() + "|" +
                    record.className.toLowerCase().trim();
         })
     );
@@ -963,6 +1017,7 @@ let studentRanking = {};
 records.forEach(function(record) {
 
     let key = record.name.toLowerCase().trim() + "|" +
+              (record.school || "").toLowerCase().trim() + "|" +
               record.className.toLowerCase().trim();
 
     if (!studentRanking[key] ||
@@ -1000,6 +1055,7 @@ topStudents.forEach(function(student, index) {
     let values = [
         index + 1,
         student.name,
+        student.school || "—",
         student.className,
         student.score + "/" + student.attempted,
         student.accuracy + "%",
@@ -1021,13 +1077,19 @@ let classData = {};
 records.forEach(function(record) {
 
     let className = record.className.trim();
+    let schoolName = (record.school || "Sekolah tidak dinyatakan").trim();
+    let groupKey = schoolName + "||" + className;
     let studentKey = record.name.toLowerCase().trim();
 
-    if (!classData[className]) {
-        classData[className] = {};
+    if (!classData[groupKey]) {
+        classData[groupKey] = {
+            school: schoolName,
+            className: className,
+            students: {}
+        };
     }
 
-    let existing = classData[className][studentKey];
+    let existing = classData[groupKey].students[studentKey];
 
     // Ambil rekod terbaik setiap murid
     if (!existing ||
@@ -1035,7 +1097,7 @@ records.forEach(function(record) {
         (record.score === existing.score &&
          record.accuracy > existing.accuracy)) {
 
-        classData[className][studentKey] = record;
+        classData[groupKey].students[studentKey] = record;
     }
 
 });
@@ -1044,9 +1106,10 @@ let classBody = document.getElementById("classAnalysisBody");
 
 classBody.innerHTML = "";
 
-Object.keys(classData).sort().forEach(function(className) {
+Object.keys(classData).sort().forEach(function(groupKey) {
 
-    let students = Object.values(classData[className]);
+    let group = classData[groupKey];
+    let students = Object.values(group.students);
 
     let totalScore = 0;
     let totalAccuracy = 0;
@@ -1062,7 +1125,8 @@ Object.keys(classData).sort().forEach(function(className) {
     let row = classBody.insertRow();
 
     let values = [
-        className,
+        group.school,
+        group.className,
         students.length,
         averageScore,
         averageAccuracy + "%"
@@ -1127,7 +1191,7 @@ let filteredRecords = records.filter(function(record) {
         let row = tableBody.insertRow();
         let cell = row.insertCell();
 
-        cell.colSpan = 6;
+        cell.colSpan = 10;
         cell.textContent = "Tiada rekod murid.";
         return;
     }
@@ -1153,6 +1217,7 @@ filteredRecords.sort(function(a, b) {
     let values = [
          index + 1,
          record.name,
+        record.school || "—",
         record.className,
         record.score + "/" + record.attempted,
         record.accuracy + "%",
@@ -1226,6 +1291,7 @@ document.getElementById("viewRecordsBtn")
 
     displayStudentRecords();
 
+    document.getElementById("levelArea").style.display = "none";
     document.getElementById("startArea").style.display = "none";
     document.getElementById("resultArea").style.display = "none";
     document.getElementById("recordsArea").style.display = "block";
@@ -1239,7 +1305,7 @@ document.getElementById("backBtn")
 .addEventListener("click", function() {
 
     document.getElementById("recordsArea").style.display = "none";
-    document.getElementById("startArea").style.display = "block";
+    document.getElementById("levelArea").style.display = "block";
 
 });
 
@@ -1285,12 +1351,13 @@ document.getElementById("exportRecordsBtn")
         return;
     }
 
-    let csv = "Nama,Kelas,Tarikh,Markah,Soalan,Dijawab Betul,Dijawab Salah,Ketepatan,XP,Ganjaran,Gred\n";
+    let csv = "Nama,Sekolah,Kelas,Tarikh,Markah,Soalan,Dijawab Betul,Dijawab Salah,Ketepatan,XP,Ganjaran,Gred\n";
 
     records.forEach(function(record) {
 
         let row = [
             record.name,
+            record.school || "",
             record.className,
             record.dateTime,
             record.score,
