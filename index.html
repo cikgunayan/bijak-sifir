@@ -1553,6 +1553,7 @@ function displayPublicStudentRecords() {
                 index + 1, record.name, record.school, record.className,
                 "Tahap " + record.level, "Set " + (record.setName || "—"),
                 record.score + "/10", record.accuracy + "%", record.xp + " XP",
+                (Number(record.tempohMasa) > 0 ? record.tempohMasa + " saat" : "—"),
                 record.reward, record.grade
             ];
             values.forEach(function(value) {
