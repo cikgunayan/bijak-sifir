@@ -608,6 +608,19 @@ let studentClass = "";
 const ADMIN_PASSWORD = "BIJAKADMIN2026";
 let adminSession = false;
 
+// Sambungan pangkalan data pusat Google Sheets (Apps Script Web App)
+const GOOGLE_SHEETS_API = "https://script.google.com/macros/s/AKfycbwXjAYviLwuToU7v29UaYcNS4n0W1DOHy4WOk2yGhQ4f6IvJwGXvqoaHvcRIyKGl3jZ/exec";
+function getPlayerId() {
+    let id = localStorage.getItem("bijakSifirPlayerId");
+    if (!id) {
+        id = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : "pemain-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+        localStorage.setItem("bijakSifirPlayerId", id);
+    }
+    return id;
+}
+
 
 // 2. Dapatkan elemen HTML
 
@@ -1060,13 +1073,8 @@ document.getElementById("restartBtn").addEventListener("click", function() {
 });
 
 function saveStudentRecord(accuracy, grade) {
-
-    // Ambil rekod sedia ada
-    let records = JSON.parse(
-        localStorage.getItem("rekodMuridBijakSifir") || "[]"
-    );
-
-    // Sediakan rekod murid
+    // Kekalkan salinan setempat untuk paparan/admin pada peranti ini.
+    let records = JSON.parse(localStorage.getItem("rekodMuridBijakSifir") || "[]");
     let newRecord = {
         name: studentName,
         school: studentSchool,
@@ -1082,19 +1090,37 @@ function saveStudentRecord(accuracy, grade) {
         xp: xp,
         reward: document.getElementById("rewardLevel").textContent,
         grade: grade
-        
     };
-
-    // Masukkan rekod baharu
     records.push(newRecord);
+    localStorage.setItem("rekodMuridBijakSifir", JSON.stringify(records));
 
-    // Simpan dalam pelayar
-    localStorage.setItem(
-        "rekodMuridBijakSifir",
-        JSON.stringify(records)
-    );
-
-    console.log("Rekod murid berjaya disimpan!");
+    // Hantar rekod ke Google Sheets. Nama penuh disimpan di pangkalan data,
+    // manakala paparan awam menerima nama pertama sahaja daripada doGet.
+    const cloudRecord = {
+        action: "saveRecord",
+        idPemain: getPlayerId(),
+        nama: studentName,
+        sekolah: studentSchool,
+        tahun: studentClass,
+        tahap: "Tahap " + currentLevel,
+        set: "Set " + currentSet,
+        markah: score,
+        ketepatan: accuracy,
+        gred: grade,
+        xp: xp,
+        ganjaran: document.getElementById("rewardLevel").textContent
+    };
+    fetch(GOOGLE_SHEETS_API, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(cloudRecord)
+    }).then(function() {
+        console.log("Permintaan simpan rekod ke Google Sheets telah dihantar.");
+    }).catch(function(error) {
+        console.error("Tidak dapat menghantar rekod ke Google Sheets:", error);
+    });
+    console.log("Rekod murid disimpan pada peranti dan dihantar ke pangkalan data pusat.");
 }
 
 // FUNGSI DASHBOARD ANALISIS GURU
@@ -1430,52 +1456,105 @@ deleteButton.addEventListener("click", function() {
 
 // PAPARAN KEDUDUKAN PEMAIN - BACA SAHAJA (TIADA EDIT/PADAM)
 function displayPublicStudentRecords() {
-    const records = JSON.parse(localStorage.getItem("rekodMuridBijakSifir") || "[]");
     const tableBody = document.getElementById("publicRecordTableBody");
     tableBody.innerHTML = "";
+    document.getElementById("publicRecordsNote").textContent = "Sedang mendapatkan rekod daripada Google Sheets...";
 
-    // Gunakan pengiraan analisis sedia ada dan salin hasilnya ke paparan awam baca sahaja.
-    updateTeacherDashboard(records);
-    ["A", "B", "C", "D"].forEach(function(grade) {
-        document.getElementById("publicGrade" + grade).textContent =
-            document.getElementById("grade" + grade).textContent;
-    });
-    document.getElementById("publicTopStudentsBody").innerHTML =
-        document.getElementById("topStudentsBody").innerHTML;
-    document.getElementById("publicClassAnalysisBody").innerHTML =
-        document.getElementById("classAnalysisBody").innerHTML;
+    // Apps Script menyediakan JSONP supaya data boleh dibaca dari GitHub Pages.
+    const callbackName = "bijakSifirLeaderboardCallback";
+    const oldScript = document.getElementById("bijakSifirLeaderboardScript");
+    if (oldScript) oldScript.remove();
+    if (window._bijakSifirLeaderboardTimer) clearTimeout(window._bijakSifirLeaderboardTimer);
 
-    document.getElementById("publicRecordsNote").textContent =
-        "Paparan ini menunjukkan rekod yang tersimpan pada pelayar/peranti ini sahaja.";
+    window[callbackName] = function(response) {
+        if (window._bijakSifirLeaderboardTimer) clearTimeout(window._bijakSifirLeaderboardTimer);
+        const script = document.getElementById("bijakSifirLeaderboardScript");
+        if (script) script.remove();
+        delete window[callbackName];
 
-    const ranked = records.slice().sort(function(a, b) {
-        const scoreDiff = (Number(b.score) || 0) - (Number(a.score) || 0);
-        if (scoreDiff !== 0) return scoreDiff;
-        return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
-    });
-
-    if (ranked.length === 0) {
-        const row = tableBody.insertRow();
-        const cell = row.insertCell();
-        cell.colSpan = 11;
-        cell.textContent = "Belum ada rekod pemain pada peranti ini.";
-        return;
-    }
-
-    ranked.forEach(function(record, index) {
-        const row = tableBody.insertRow();
-        const values = [
-            index + 1, record.name || "—", record.school || "—", record.className || "—",
-            "Tahap " + (record.level || "—"), "Set " + (record.setName || "—"),
-            (Number(record.score) || 0) + "/" + (Number(record.attempted) || 0),
-            (Number(record.accuracy) || 0) + "%", (Number(record.xp) || 0) + " XP",
-            record.reward || "—", record.grade || "—"
-        ];
-        values.forEach(function(value) {
+        if (!response || response.status !== "success" || !Array.isArray(response.records)) {
+            document.getElementById("publicRecordsNote").textContent = "Data Google Sheets tidak dapat dibaca. Sila cuba lagi.";
+            const row = tableBody.insertRow();
             const cell = row.insertCell();
-            cell.textContent = value;
+            cell.colSpan = 11;
+            cell.textContent = "Ralat mendapatkan rekod daripada pangkalan data pusat.";
+            return;
+        }
+
+        // Tukar struktur A:M daripada Apps Script kepada struktur yang digunakan dashboard.
+        const records = response.records.map(function(item) {
+            const levelText = String(item.tahap || "").replace(/[^0-9]/g, "");
+            return {
+                name: item.nama || "—",
+                school: item.sekolah || "—",
+                className: String(item.tahun || "—"),
+                level: Number(levelText) || item.tahap || "—",
+                setName: String(item.set || "").replace(/^Set\s*/i, ""),
+                score: Number(item.markah) || 0,
+                attempted: 10,
+                accuracy: Number(item.ketepatan) || 0,
+                xp: Number(item.xp) || 0,
+                reward: item.ganjaran || "—",
+                grade: item.gred || "—",
+                dateTime: item.tarikh || ""
+            };
         });
-    });
+
+        document.getElementById("publicRecordsNote").textContent =
+            "Paparan rekod pusat daripada Google Sheets. Jumlah rekod: " + records.length + ".";
+        updateTeacherDashboard(records);
+        ["A", "B", "C", "D"].forEach(function(grade) {
+            document.getElementById("publicGrade" + grade).textContent =
+                document.getElementById("grade" + grade).textContent;
+        });
+        document.getElementById("publicTopStudentsBody").innerHTML =
+            document.getElementById("topStudentsBody").innerHTML;
+        document.getElementById("publicClassAnalysisBody").innerHTML =
+            document.getElementById("classAnalysisBody").innerHTML;
+
+        const ranked = records.slice().sort(function(a, b) {
+            const scoreDiff = b.score - a.score;
+            if (scoreDiff !== 0) return scoreDiff;
+            return b.accuracy - a.accuracy;
+        });
+        if (ranked.length === 0) {
+            const row = tableBody.insertRow();
+            const cell = row.insertCell();
+            cell.colSpan = 11;
+            cell.textContent = "Belum ada rekod pemain dalam Google Sheets.";
+            return;
+        }
+        ranked.forEach(function(record, index) {
+            const row = tableBody.insertRow();
+            const values = [
+                index + 1, record.name, record.school, record.className,
+                "Tahap " + record.level, "Set " + (record.setName || "—"),
+                record.score + "/10", record.accuracy + "%", record.xp + " XP",
+                record.reward, record.grade
+            ];
+            values.forEach(function(value) {
+                const cell = row.insertCell();
+                cell.textContent = value;
+            });
+        });
+    };
+
+    const script = document.createElement("script");
+    script.id = "bijakSifirLeaderboardScript";
+    script.onerror = function() {
+        if (window._bijakSifirLeaderboardTimer) clearTimeout(window._bijakSifirLeaderboardTimer);
+        delete window[callbackName];
+        document.getElementById("publicRecordsNote").textContent = "Sambungan ke Google Sheets gagal. Sila cuba lagi.";
+    };
+    script.src = GOOGLE_SHEETS_API + "?callback=" + callbackName + "&_=" + Date.now();
+    document.body.appendChild(script);
+    window._bijakSifirLeaderboardTimer = setTimeout(function() {
+        if (window[callbackName]) {
+            delete window[callbackName];
+            document.getElementById("publicRecordsNote").textContent = "Google Sheets mengambil masa terlalu lama untuk memberi respons. Sila cuba lagi.";
+            script.remove();
+        }
+    }, 15000);
 }
 
 document.getElementById("viewPublicRecordsBtn").addEventListener("click", function() {
@@ -1630,5 +1709,7 @@ document.getElementById("exportRecordsBtn")
 });
 </script>
 
+
+<footer style="text-align:center; font-size:9px; font-weight:normal; margin:20px 0 10px; color:#666;">2026 @ CIKGU NAYAN</footer>
 </body>
 </html>
