@@ -1394,9 +1394,9 @@ filteredRecords.sort(function(a, b) {
         record.className,
         record.score + "/" + record.attempted,
         record.accuracy + "%",
-        record.xp + " XP",
-        record.tempohMasa + " saat",
-        record.reward,
+        (record.xp || 0) + " XP",
+        (Number(record.tempohMasa) > 0 ? record.tempohMasa + " saat" : "—"),
+        record.reward || "—",
         record.grade
     ];
 
