@@ -1521,10 +1521,23 @@ function displayPublicStudentRecords() {
             document.getElementById("classAnalysisBody").innerHTML;
 
         const ranked = records.slice().sort(function(a, b) {
-            const scoreDiff = b.score - a.score;
-            if (scoreDiff !== 0) return scoreDiff;
-            return b.accuracy - a.accuracy;
-        });
+    if (b.score !== a.score) {
+        return b.score - a.score;
+    }
+
+    if (b.accuracy !== a.accuracy) {
+        return b.accuracy - a.accuracy;
+    }
+
+    if (b.xp !== a.xp) {
+        return b.xp - a.xp;
+    }
+
+    const masaA = Number(a.tempohMasa) || Infinity;
+    const masaB = Number(b.tempohMasa) || Infinity;
+
+    return masaA - masaB;
+});
         if (ranked.length === 0) {
             const row = tableBody.insertRow();
             const cell = row.insertCell();
