@@ -1113,7 +1113,8 @@ function saveStudentRecord(accuracy, grade) {
         ketepatan: accuracy,
         gred: grade,
         xp: xp,
-        ganjaran: document.getElementById("rewardLevel").textContent
+        ganjaran: document.getElementById("rewardLevel").textContent,
+        tempohMasa: tempohMasa
     };
     fetch(GOOGLE_SHEETS_API, {
         method: "POST",
