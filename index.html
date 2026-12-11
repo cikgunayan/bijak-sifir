@@ -1047,7 +1047,7 @@ if (correctCount >= 9) {
 localStorage.setItem(getProgressKey(), JSON.stringify(progress));
 
 // SIMPAN REKOD PRESTASI MURID
-saveStudentRecord(accuracy, grade);
+saveStudentRecord(accuracy, grade, tempohMasa);
 
 let best = Number(
     localStorage.getItem("rekodBijakSifir") || 0
@@ -1077,7 +1077,7 @@ document.getElementById("restartBtn").addEventListener("click", function() {
 
 });
 
-function saveStudentRecord(accuracy, grade) {
+function saveStudentRecord(accuracy, grade, tempohMasa) {
     // Kekalkan salinan setempat untuk paparan/admin pada peranti ini.
     let records = JSON.parse(localStorage.getItem("rekodMuridBijakSifir") || "[]");
     let newRecord = {
@@ -1094,7 +1094,8 @@ function saveStudentRecord(accuracy, grade) {
         accuracy: accuracy,
         xp: xp,
         reward: document.getElementById("rewardLevel").textContent,
-        grade: grade
+        grade: grade,
+        tempohMasa: tempohMasa
     };
     records.push(newRecord);
     localStorage.setItem("rekodMuridBijakSifir", JSON.stringify(records));
