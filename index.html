@@ -1229,7 +1229,7 @@ topStudents.forEach(function(student, index) {
         student.score + "/" + student.attempted,
         student.accuracy + "%",
         (student.xp || 0) + " XP",
-        (Number(student.tempohMasa) || 0) + " saat",
+        (Number(student.tempohMasa) > 0 ? student.tempohMasa + " saat" : "—"),
         student.reward || "—"
     ];
 
