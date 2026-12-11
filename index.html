@@ -973,6 +973,9 @@ nextButton.addEventListener("click", function() {
 function finishGame() {
 
     clearInterval(timerInterval);
+    const tempohMasa = quizStartTime
+    ? Math.round((Date.now() - quizStartTime) / 1000)
+    : 0;
 
     document.getElementById("quizArea").style.display = "none";
 
